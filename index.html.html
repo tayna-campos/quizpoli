@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Quiz - Casamento Plural na História da Igreja</title>
+<style>
+  body {font-family: "Segoe UI", sans-serif; background: #f7f8fa; color: #333; margin: 0; padding: 20px;}
+  h1 {text-align: center; color: #2e6da4;}
+  .question {background: #fff; border-radius: 12px; box-shadow: 0 2px 8px rgba(0,0,0,0.1); padding: 20px; margin-bottom: 20px;}
+  .question h3 {margin-top: 0;}
+  .option {background: #f1f1f1; margin: 6px 0; padding: 10px; border-radius: 8px; cursor: pointer; transition: all 0.2s ease;}
+  .option:hover {background: #e0e0e0;}
+  .selected {border: 2px solid #007bff; background: #e6f0ff;}
+  .correct {background-color: #c8f7c5 !important; border: 2px solid #27ae60 !important;}
+  .incorrect {background-color: #f7c5c5 !important; border: 2px solid #e74c3c !important;}
+  #result {text-align: center; font-size: 20px; font-weight: bold; padding: 20px; background: #fff; border-radius: 12px; box-shadow: 0 2px 8px rgba(0,0,0,0.1);}
+  button {display: block; margin: 30px auto; padding: 12px 24px; background-color: #2e6da4; color: white; font-size: 16px; border: none; border-radius: 8px; cursor: pointer;}
+  button:hover {background-color: #1d4f7a;}
+</style>
+</head>
+<body>
+
+<h1>Quiz – Casamento Plural na História da Igreja</h1>
+<div id="quiz"></div>
+<button onclick="verPontuacao()">Ver Pontuação Total</button>
+<div id="result"></div>
+
+<script>
+const perguntas = [
+  {pergunta: "1. Quando e com quem começou a prática do casamento plural na Igreja?", opcoes: ["Com Joseph Smith, por volta de 1840","Com Brigham Young, em Utah","Com Wilford Woodruff, no fim do século XIX"], correta: 0},
+  {pergunta: "2. Por quanto tempo aproximadamente durou essa prática entre os santos dos últimos dias?", opcoes: ["Cerca de 20 anos","Cerca de 50 anos","Mais de 100 anos"], correta: 1},
+  {pergunta: "3. Por que muitas pessoas associam mais a poligamia a Brigham Young do que a Joseph Smith?", opcoes: ["Porque Brigham Young a anunciou publicamente em Utah","Porque Joseph nunca a praticou","Porque ela começou só após a morte de Joseph"], correta: 0},
+  {pergunta: "4. O que Joseph Smith orientava as pessoas a fazer antes de aceitarem o casamento plural?", opcoes: ["Orar e buscar confirmação espiritual pessoal","Obedecer sem questionar","Conversar com Brigham Young primeiro"], correta: 0},
+  {pergunta: "5. Como a prática mudou após os santos irem para Utah?", opcoes: ["Ficou mais aberta e comum entre os membros","Foi completamente proibida","Passou a ser praticada apenas pelos líderes"], correta: 0},
+  {pergunta: "6. Qual era a estrutura mais comum das famílias polígamas?", opcoes: ["Um homem com duas ou três esposas, no máximo","Um homem com mais de dez esposas","Muitos casamentos sem aprovação da liderança"], correta: 0},
+  {pergunta: "7. Como o governo dos Estados Unidos reagiu à poligamia?", opcoes: ["Aprovou leis punitivas e perseguiu os praticantes","Ignorou a prática por décadas","Apoiou como liberdade religiosa"], correta: 0},
+  {pergunta: "8. Por que o presidente Wilford Woodruff emitiu o Manifesto de 1890?", opcoes: ["Porque o governo ameaçava confiscar os templos da Igreja","Porque os membros pediram o fim","Porque Joseph Smith o havia profetizado"], correta: 0},
+  {pergunta: "9. O que marcou o fim oficial do casamento plural?", opcoes: ["A revelação recebida por Wilford Woodruff e o Manifesto","A morte de Brigham Young","A guerra civil nos Estados Unidos"], correta: 0},
+  {pergunta: "10. Qual é o legado deixado pelo período do casamento plural segundo o vídeo?", opcoes: ["Sacrifício, fé e fortalecimento da comunidade dos santos","Rejeição total da doutrina da família eterna","Isolamento e divisão entre os membros"], correta: 0}
+];
+
+let respostasUsuario = new Array(perguntas.length).fill(null);
+const quizDiv = document.getElementById("quiz");
+
+perguntas.forEach((p, i) => {
+  const div = document.createElement("div");
+  div.className = "question";
+  const h3 = document.createElement("h3");
+  h3.textContent = p.pergunta;
+  div.appendChild(h3);
+  p.opcoes.forEach((opcao, j) => {
+    const optDiv = document.createElement("div");
+    optDiv.className = "option";
+    optDiv.textContent = opcao;
+    optDiv.addEventListener("click", () => selecionarOpcao(i, j, optDiv));
+    div.appendChild(optDiv);
+  });
+  quizDiv.appendChild(div);
+});
+
+function selecionarOpcao(perguntaIndex, opcaoIndex, elemento) {
+  const divPergunta = elemento.parentElement;
+  const opcoes = divPergunta.querySelectorAll(".option");
+  opcoes.forEach(opt => opt.classList.remove("selected"));
+  elemento.classList.add("selected");
+  respostasUsuario[perguntaIndex] = opcaoIndex;
+}
+
+function verPontuacao() {
+  let acertos = 0;
+  const todasPerguntas = document.querySelectorAll(".question");
+  perguntas.forEach((p, i) => {
+    const opcoes = todasPerguntas[i].querySelectorAll(".option");
+    opcoes.forEach((opt, j) => {
+      opt.classList.remove("correct", "incorrect");
+      if (j === p.correta && respostasUsuario[i] !== null) {
+        opt.classList.add("correct");
+      } else if (respostasUsuario[i] === j && j !== p.correta) {
+        opt.classList.add("incorrect");
+      }
+    });
+    if (respostasUsuario[i] === p.correta) acertos++;
+  });
+  document.getElementById("result").textContent = `Você acertou ${acertos} de ${perguntas.length} perguntas.`;
+}
+</script>
+</body>
+</html>
